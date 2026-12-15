@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TailGuard — Solana token due-diligence agent</title>
+<style>
+:root{color-scheme:dark;--bg:#07110d;--card:#0e2018;--line:#214434;--text:#ecfff4;--muted:#9fc7ae;--green:#38e08a;--amber:#ffc857;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#174d32,transparent),var(--bg);color:var(--text)}
+main{max-width:1080px;margin:auto;padding:42px 20px 70px}h1{font-size:clamp(38px,7vw,72px);line-height:.95;margin:8px 0}h2{margin-top:0}.eyebrow{color:var(--green);font-weight:800;letter-spacing:.16em;text-transform:uppercase}.sub{color:var(--muted);max-width:760px;font-size:19px}
+.card{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:20px;padding:22px;margin:20px 0;box-shadow:0 20px 60px #0006}
+form{display:flex;gap:10px;flex-wrap:wrap}input{flex:1;min-width:280px;background:#04100a;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit}button{background:var(--green);border:0;border-radius:12px;padding:14px 20px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.metric{background:#08170f;border:1px solid var(--line);border-radius:16px;padding:16px}.metric b{display:block;font-size:28px}.metric span,.small{color:var(--muted)}
+.score{font-size:76px;font-weight:900;color:var(--green);line-height:1}.decision{font-weight:900;letter-spacing:.08em}.evidence{display:grid;gap:10px}.row{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:10px 0}.pos{color:var(--green)}.risk{color:var(--red)}pre{white-space:pre-wrap;background:#04100a;border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto}
+a{color:var(--green)}footer{color:var(--muted);margin-top:28px}.hidden{display:none}
+</style></head><body><main>
+<div class="eyebrow">Long Tail · AI Agents · Solana</div>
+<h1>TailGuard</h1>
+<p class="sub">An evidence-first due-diligence agent for Solana's long tail. Paste a mint. TailGuard plans, pulls CoinGecko market/security/holder data, cross-checks mint authorities on Solana, and shows exactly why it scored the token.</p>
+<section class="card"><form id="form"><input id="mint" aria-label="Solana mint address" value="So11111111111111111111111111111111111111112"><button>Run agent</button></form>
+<p class="small" id="mode">Data by CoinGecko API. Without an API key, the app uses a clearly labeled sample fixture.</p></section>
+<section id="result" class="hidden">
+<div class="grid"><div class="card"><div class="score" id="score">–</div><div class="decision" id="decision"></div><p id="summary"></p></div>
+<div class="card"><h2>Snapshot</h2><div class="grid" id="metrics"></div></div></div>
+<div class="card"><h2>Evidence ledger</h2><p class="small">Every score movement, traced to its data source. TailGuard's score is computed by this project, not a CoinGecko field.</p><div class="evidence" id="evidence"></div></div>
+<div class="card"><h2>Agent trace</h2><div id="trace"></div></div>
+<div class="card"><h2>Memo</h2><pre id="memo"></pre><button id="copy">Copy memo</button></div>
+</section>
+<footer>Market data: <a href="https://www.coingecko.com/en/api" rel="noreferrer">Data by CoinGecko API</a> · Solana RPC cross-check · Research tooling, not financial advice.</footer>
+</main><script>
+const $=id=>document.getElementById(id), money=v=>v==null?'not returned':'$'+Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
+async function run(e){e?.preventDefault();$('mode').textContent='Agent running: plan → CoinGecko tools → Solana verification → decision…';
+ const r=await fetch('/api/analyze?mint='+encodeURIComponent($('mint').value.trim()));const d=await r.json();
+ if(!r.ok){$('mode').textContent=d.error;return}
+ $('result').classList.remove('hidden');$('score').textContent=d.score+'/100 '+d.grade;$('decision').textContent=d.decision;$('summary').textContent=d.summary;
+ $('mode').textContent=(d.sourceMode==='live'?'Live data':'SAMPLE fixture data — add COINGECKO_API_KEY for live analysis')+' · Data by CoinGecko API';
+ const s=d.snapshot;$('metrics').innerHTML=[['Token',s.name+' ('+s.symbol+')'],['Price',money(s.priceUsd)],['Liquidity',money(s.liquidityUsd)],['24h volume',money(s.volume24hUsd)],['Top-10 holders',s.top10HolderPct==null?'not returned':s.top10HolderPct.toFixed(1)+'%'],['Mint authority',s.mintAuthority||'revoked / none']].map(x=>`<div class="metric"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ $('evidence').innerHTML=d.evidence.map(e=>`<div class="row"><div><b>${e.claim}</b><br><span class="small">${e.value} · ${e.source}</span></div><b class="${e.impact<0?'risk':'pos'}">${e.impact>=0?'+':''}${e.impact}</b></div>`).join('');
+ $('trace').innerHTML=d.trace.map(t=>`<div class="row"><b>${t.step}</b><span>${t.detail}</span></div>`).join('');
+ $('memo').textContent=d.memoMarkdown;}
+$('form').addEventListener('submit',run);$('copy').onclick=()=>navigator.clipboard.writeText($('memo').textContent);run();
+</script></body></html>

@@ -1,0 +1,120 @@
+{
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "generatedAt": "2026-12-15T18:18:48.730Z",
+  "sourceMode": "live",
+  "score": 74,
+  "grade": "B",
+  "decision": "RESEARCH FURTHER",
+  "summary": "Bonk scores 74/100 (B). Agent decision: RESEARCH FURTHER. Main risks: top-10 holder concentration.",
+  "snapshot": {
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "name": "Bonk",
+    "symbol": "Bonk",
+    "priceUsd": 0.000001802624831,
+    "priceChange24hPct": -2.41,
+    "liquidityUsd": 372297.0827,
+    "volume24hUsd": 332278.2792704329,
+    "marketCapUsd": 158620625.524719,
+    "gtScore": 60.26313636363637,
+    "mintAuthority": null,
+    "freezeAuthority": null,
+    "topHolderPct": null,
+    "top10HolderPct": 40.337,
+    "poolCount": 3,
+    "oldestPoolAgeDays": 228.76301686342592,
+    "sourceMode": "live",
+    "fetchedAt": "2026-12-15T18:18:48.657Z",
+    "endpoints": [
+      "/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info",
+      "/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools",
+      "/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders"
+    ],
+    "warnings": [
+      "No CoinGecko API key set; live data via public GeckoTerminal (CoinGecko Onchain) endpoints.",
+      "CoinGecko 401 for /api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders",
+      "Solana RPC cross-check unavailable: fetch failed"
+    ]
+  },
+  "evidence": [
+    {
+      "claim": "Pool liquidity",
+      "value": "$372,297.08",
+      "source": "CoinGecko onchain token / top pools",
+      "impact": 10,
+      "verdict": "positive"
+    },
+    {
+      "claim": "24h volume / liquidity",
+      "value": "0.89x",
+      "source": "CoinGecko onchain token market data",
+      "impact": 8,
+      "verdict": "positive"
+    },
+    {
+      "claim": "Mint authority",
+      "value": "revoked / none returned",
+      "source": "CoinGecko Token Info (Solana RPC cross-check unavailable this run)",
+      "impact": 10,
+      "verdict": "positive"
+    },
+    {
+      "claim": "Freeze authority",
+      "value": "revoked / none returned",
+      "source": "CoinGecko Token Info (Solana RPC cross-check unavailable this run)",
+      "impact": 8,
+      "verdict": "positive"
+    },
+    {
+      "claim": "Top-10 holder concentration",
+      "value": "40.34%",
+      "source": "CoinGecko top holders (Analyst)",
+      "impact": -6,
+      "verdict": "risk"
+    },
+    {
+      "claim": "GT Score",
+      "value": "60.3",
+      "source": "CoinGecko Token Info",
+      "impact": 3,
+      "verdict": "positive"
+    },
+    {
+      "claim": "24h price move",
+      "value": "-2.41%",
+      "source": "CoinGecko onchain token market data",
+      "impact": 4,
+      "verdict": "positive"
+    },
+    {
+      "claim": "Oldest observed pool age",
+      "value": "228.8 days",
+      "source": "CoinGecko top pools",
+      "impact": 7,
+      "verdict": "positive"
+    }
+  ],
+  "trace": [
+    {
+      "step": "Plan",
+      "detail": "Resolve mint, fetch CoinGecko market/security/holder data, cross-check authorities on Solana RPC.",
+      "status": "done"
+    },
+    {
+      "step": "Collect",
+      "detail": "3 CoinGecko endpoint(s); mode=live.",
+      "status": "warning"
+    },
+    {
+      "step": "Verify",
+      "detail": "Solana RPC cross-check unavailable this run; authority values are CoinGecko-only and labeled as such.",
+      "status": "warning"
+    },
+    {
+      "step": "Decide",
+      "detail": "Transparent weighted rules; every score movement is listed in the evidence ledger.",
+      "status": "done"
+    }
+  ],
+  "memoMarkdown": "# TailGuard memo — Bonk (Bonk)\n\n- Mint: `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`\n- Mode: live\n- Score: **74/100 (B)**\n- Decision: **RESEARCH FURTHER**\n- Price: $0.000001803 · Liquidity: $372,297.08 · 24h volume: $332,278.28\n\n## Evidence ledger\n- **Pool liquidity:** $372,297.08 (+10) — CoinGecko onchain token / top pools\n- **24h volume / liquidity:** 0.89x (+8) — CoinGecko onchain token market data\n- **Mint authority:** revoked / none returned (+10) — CoinGecko Token Info (Solana RPC cross-check unavailable this run)\n- **Freeze authority:** revoked / none returned (+8) — CoinGecko Token Info (Solana RPC cross-check unavailable this run)\n- **Top-10 holder concentration:** 40.34% (-6) — CoinGecko top holders (Analyst)\n- **GT Score:** 60.3 (+3) — CoinGecko Token Info\n- **24h price move:** -2.41% (+4) — CoinGecko onchain token market data\n- **Oldest observed pool age:** 228.8 days (+7) — CoinGecko top pools\n\n## Disclosures\n- No CoinGecko API key set; live data via public GeckoTerminal (CoinGecko Onchain) endpoints.\n- CoinGecko 401 for /api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders\n- Solana RPC cross-check unavailable: fetch failed\n\n> TailGuard score and decision are computed by this project, not CoinGecko fields. This is research tooling, not financial advice. Verify before acting.\n> Data by CoinGecko API.",
+  "disclaimer": "TailGuard score and decision are computed by this project, not CoinGecko fields. This is research tooling, not financial advice. Verify before acting."
+}
