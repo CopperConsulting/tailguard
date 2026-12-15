@@ -72,7 +72,7 @@ memo labels authority values CoinGecko-only. Read-only: no keys, signing,
 or trading.
 
 **Links to fill at submit time:**
-- Public GitHub repo: [after the owner approves repo creation/push]
+- Public GitHub repo: https://github.com/CopperConsulting/tailguard
 - Demo video (75s): [upload `docs/demo-final-v2-2026-12-15.mp4`, paste link]
 - Team X handle: [the owner to provide, or leave blank if the form allows]
 
